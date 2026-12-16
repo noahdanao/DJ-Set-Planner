@@ -24,3 +24,6 @@ if st.button("Build set"):
         {"BPM": round(t["bpm"]), "Key": CAMELOT[t["key"]], "Track": t["title"]}
         for t in playlist
     ])
+
+    st.subheader("Tempo across the set")
+    st.line_chart([t["bpm"] for t in playlist])
