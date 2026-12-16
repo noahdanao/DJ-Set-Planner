@@ -12,7 +12,7 @@ haven't been analyzed. Results are saved to a CSV file.
 - [x] Tempo matching, including half-time tracks
 - [x] Automatic set ordering
 - [ ] Longer sets by trying every starting track
-- [ ] Web interface
+- [x] Web interface
 
 ## Usage
     pip install librosa mutagen
