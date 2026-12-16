@@ -9,6 +9,7 @@ CAMELOT = {
     "G": "9B", "D": "10B", "A": "11B", "E": "12B",
 }
 
+
 def compatible(key1, key2):
     code1 = CAMELOT[key1]
     code2 = CAMELOT[key2]
@@ -21,7 +22,7 @@ def compatible(key1, key2):
         return True
 
     # Rule 2: same letter, numbers one apart (12 and 1 count as neighbors)
-    if letter1 == letter2 and abs(num1 - num2) in (1,11):
+    if letter1 == letter2 and abs(num1 - num2) in (1, 11):
         return True
 
     # Rule 3: same number, different letter
@@ -30,22 +31,24 @@ def compatible(key1, key2):
 
     return False
 
-def bpm_close(bpm1,bpm2):
+
+def bpm_close(bpm1, bpm2):
     if abs(bpm1 - bpm2) / bpm1 <= 0.06:
         return True
 
-    doubledBpm = bpm1 * 2
-    doubledBpm2 = bpm2 * 2
+    doubled_bpm = bpm1 * 2
+    doubled_bpm2 = bpm2 * 2
 
-    if abs(doubledBpm - bpm2) / doubledBpm <= 0.06:
+    if abs(doubled_bpm - bpm2) / doubled_bpm <= 0.06:
         return True
 
-    if abs(doubledBpm2 - bpm1) / doubledBpm2 <= 0.06:
+    if abs(doubled_bpm2 - bpm1) / doubled_bpm2 <= 0.06:
         return True
 
     return False
 
-def load_Tracks(path = "tracks.csv"):
+
+def load_tracks(path="tracks.csv"):
     tracks = []
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
@@ -56,7 +59,8 @@ def load_Tracks(path = "tracks.csv"):
             })
     return tracks
 
-def build_Set(tracks, start):
+
+def build_set(tracks, start):
     current = start
     playlist = [current]
     remaining = [t for t in tracks if t is not start]
@@ -77,17 +81,18 @@ def build_Set(tracks, start):
 
     return playlist
 
-tracks = load_Tracks()
-best = []
 
-for start in tracks:
-    playlist = build_Set(tracks, start)
-    
-    if len(playlist) > len(best):
-        best = playlist
+def best_set(tracks):
+    best = []
+    for start in tracks:
+        playlist = build_set(tracks, start)
+        if len(playlist) > len(best):
+            best = playlist
+    return best
 
-playlist = build_Set(load_Tracks(),start)
 
-for track in best:
-    print(track["bpm"], CAMELOT[track["key"]], track["title"])
-print(len(best), "tracks in the set")
+if __name__ == "__main__":
+    best = best_set(load_tracks())
+    for track in best:
+        print(track["bpm"], CAMELOT[track["key"]], track["title"])
+    print(len(best), "tracks in the set")
